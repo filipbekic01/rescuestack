@@ -6,7 +6,7 @@ export const site = {
   owner: 'Filip Bekić',
   title: 'RescueStack — AI-driven software builds, extensions and rescues',
   description:
-    'Filip Bekić builds new software, extends existing products and rescues stalled projects, using AI to ship in weeks. 10 years of engineering, ex-Microsoft, startup CTO.',
+    'Filip Bekić builds new software, extends existing products and rescues stalled projects, using AI to show results within the first five days. 10 years of engineering, ex-Microsoft, startup CTO.',
   location: 'Novi Sad, Serbia',
   // Primary call to action. Leave `email` empty to hide the email button.
   linkedin: 'https://www.linkedin.com/in/filipbekic01/',
@@ -70,7 +70,7 @@ export const process = [
   {
     step: '3',
     title: 'Ship',
-    body: 'Work lands in small, visible pieces. You see running software every week instead of status reports, and priorities can change as you learn.',
+    body: 'Work lands in small, visible pieces. You see the first results running within five days, not a status report, and priorities can change as you learn.',
   },
   {
     step: '4',
