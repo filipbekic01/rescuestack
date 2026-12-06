@@ -32,13 +32,6 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),
-      i18n: {
-        defaultLocale: 'sr',
-        locales: {
-          sr: 'sr-Latn',
-          en: 'en',
-        },
-      },
     }),
   ],
 });

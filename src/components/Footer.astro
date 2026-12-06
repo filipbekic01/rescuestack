@@ -1,7 +1,6 @@
 ---
 import type { Copy } from '../i18n/types';
 import { githubUrl, linkedinUrl } from '../site';
-import { localeHome } from '../paths';
 
 interface Props {
   copy: Copy;
@@ -15,14 +14,12 @@ const year = new Date().getFullYear();
   <div class="wrap footer-inner">
     <div>
       <p class="footer-brand">RescueStack</p>
-      <p>Filip Bekić · Novi Sad</p>
+      <p>Filip Bekić · Novi Sad, Serbia</p>
       <p>{copy.footer.practice}</p>
     </div>
     <div class="footer-links">
       <a href={githubUrl} rel="me">GitHub</a>
       <a href={linkedinUrl} rel="me">LinkedIn</a>
-      <a href={localeHome('sr')} hreflang="sr-Latn" lang="sr-Latn">Srpski</a>
-      <a href={localeHome('en')} hreflang="en" lang="en">English</a>
       <p>© {year} Filip Bekić</p>
     </div>
   </div>

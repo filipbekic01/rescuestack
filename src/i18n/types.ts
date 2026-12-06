@@ -1,5 +1,3 @@
-export type Locale = 'sr' | 'en';
-
 export type OfferVariant = 'standard' | 'feature' | 'light';
 
 export type Offer = {
@@ -18,7 +16,6 @@ export type Fact = {
 };
 
 export type Copy = {
-  locale: Locale;
   htmlLang: string;
   ogLocale: string;
   meta: {
@@ -36,7 +33,6 @@ export type Copy = {
     about: string;
     contact: string;
     book: string;
-    languages: string;
   };
   ids: {
     problems: string;
@@ -58,7 +54,7 @@ export type Copy = {
     hint: string;
     briefTitle: string;
     principle: string;
-    boundary: string;
+    remote: string;
   };
   problems: {
     index: string;

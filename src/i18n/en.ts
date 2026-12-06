@@ -1,15 +1,14 @@
 import type { Copy } from './types';
 
 export const en = {
-  locale: 'en',
   htmlLang: 'en',
-  ogLocale: 'en_GB',
+  ogLocale: 'en_US',
   meta: {
     title: 'RescueStack — AI in the work, stalled projects',
     description:
-      'Filip Bekić’s solo practice in Novi Sad. AI adoption in day-to-day work and software development, and rescue of stalled projects back to a working state.',
+      'Remote practice based in Novi Sad, Serbia. AI adoption for engineering teams, and rescue of stalled software projects. Async, with overlap for US and Australian hours.',
     ogAlt:
-      'RescueStack — AI in the day-to-day, and stalled projects back to a working state. Filip Bekić, Novi Sad.',
+      'RescueStack — AI in the day-to-day, and stalled projects back to a working state. Filip Bekić, remote from Europe.',
   },
   nav: {
     skip: 'Skip to content',
@@ -21,7 +20,6 @@ export const en = {
     about: 'About',
     contact: 'Contact',
     book: 'Book a call',
-    languages: 'Language',
   },
   ids: {
     problems: 'problems',
@@ -32,18 +30,18 @@ export const en = {
     contact: 'contact',
   },
   hero: {
-    kicker: 'Solo practice · Novi Sad',
+    kicker: 'Remote from Europe',
     line1: 'AI in the day-to-day work of a team.',
     line2Before: 'Stalled projects, back to a ',
     line2Em: 'working state',
     line2After: '.',
-    lead: 'RescueStack is Filip Bekić’s solo practice in Novi Sad. About ten years in software, part of that at Microsoft. I work alone — senior, direct, fast, without agency overhead.',
+    lead: 'RescueStack is Filip Bekić’s solo practice. I help an engineering team put AI into the work it already does, and I take a stalled project to a version that runs. About ten years in software, part of that at Microsoft. Senior, direct, no agency layer.',
     primary: 'Book a call',
     subject: 'RescueStack — a call',
     hint: 'I reply myself',
-    briefTitle: 'On the table',
+    briefTitle: 'Offers',
     principle: 'Fixed price, agreed upfront.',
-    boundary: 'Out of scope: blockchain and GPU servers.',
+    remote: 'Based in Novi Sad, Serbia. Async by default, with overlap for US and Australian hours.',
   },
   problems: {
     index: '01',
@@ -84,7 +82,7 @@ export const en = {
         variant: 'feature',
         name: 'Rescue sprint',
         duration: '2 weeks',
-        body: 'I take a stalled project, find out why it stopped, stabilise it, and ship a working version. What “done” means is agreed before we start.',
+        body: 'I take a stalled project, find out why it stopped, stabilize it, and ship a working version. What “done” means is agreed before we start.',
       },
       {
         id: 'fractional',
@@ -127,12 +125,13 @@ export const en = {
     paragraphs: [
       'A product builder who happens to write code, not the other way around. About ten years in software: .NET, PostgreSQL, infrastructure, and a heavy use of AI tools.',
       'I currently work at MyDesigns.io, a product for print-on-demand sellers who update and publish products at scale. Before that, Microsoft. I studied at the Faculty of Technical Sciences (FTN) in Novi Sad.',
-      'I run RescueStack alone. The call, the code, and the handover are the same person — senior, direct, fast, without agency overhead.',
+      'I run RescueStack alone, and remotely. The call, the code, and the handover are the same person — senior, direct, fast, without agency overhead.',
     ],
     boundary: 'I don’t take blockchain work, or GPU-server work.',
     facts: [
-      { label: 'Location', value: 'Novi Sad, Serbia — working remotely' },
-      { label: 'Languages', value: 'Serbian (native), English (professional)' },
+      { label: 'Based in', value: 'Novi Sad, Serbia' },
+      { label: 'Working', value: 'Remote, async, overlap with US and Australian hours' },
+      { label: 'Languages', value: 'English (professional), Serbian (native)' },
       { label: 'GitHub', value: 'filipbekic01', kind: 'github' },
       { label: 'LinkedIn', value: 'filipbekic01', kind: 'linkedin' },
     ],
@@ -149,7 +148,7 @@ export const en = {
       },
       {
         q: 'Which technologies?',
-        a: '.NET, PostgreSQL, cloud and infrastructure, and modern AI coding tools. If a stalled project sits on another stack, the sprint starts from what can actually be stabilised.',
+        a: '.NET, PostgreSQL, cloud and infrastructure, and modern AI coding tools. If a stalled project sits on another stack, the sprint starts from what can actually be stabilized.',
       },
       {
         q: 'Blockchain or GPU servers?',
@@ -161,7 +160,7 @@ export const en = {
       },
       {
         q: 'Where do you work from?',
-        a: 'From Novi Sad, remotely. In Serbian and in English.',
+        a: 'From Novi Sad, Serbia. The work is remote and async, with overlap for US and Australian time zones.',
       },
       {
         q: 'What does the AI audit produce?',
@@ -177,12 +176,12 @@ export const en = {
     index: '06',
     label: 'Contact',
     title: 'If this is your situation, write.',
-    lead: 'Send a short note: what is stuck, and when it needs to work. I reply myself, and we set up a call.',
+    lead: 'Send a short note: what is stuck, and when it needs to work. I reply myself, and we set up a call in the overlap with your hours.',
     primary: 'Book a call',
     subject: 'RescueStack — a call',
     writeTo: 'Write to',
   },
   footer: {
-    practice: 'Solo practice',
+    practice: 'Remote · US and Australia hours',
   },
 } satisfies Copy;

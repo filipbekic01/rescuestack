@@ -1,13 +1,10 @@
-import type { Locale } from './i18n/types';
-
 export function siteOrigin(): string {
   return (import.meta.env.SITE || 'https://filipbekic01.github.io').replace(/\/$/, '');
 }
 
-/** Root-relative path of a locale home, including the configured base. */
-export function localeHome(locale: Locale): string {
-  const base = import.meta.env.BASE_URL;
-  return locale === 'en' ? `${base}en/` : base;
+/** Root-relative home, including the configured base path. */
+export function homePath(): string {
+  return import.meta.env.BASE_URL;
 }
 
 export function assetPath(file: string): string {

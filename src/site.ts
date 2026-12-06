@@ -15,7 +15,7 @@ export const brandName = 'RescueStack';
  */
 export const plannedSiteUrl = 'https://rescuestackhq.com';
 
-/** The one public recommendation. Quoted as written, on both languages. */
+/** The one public recommendation, quoted as written. */
 export const recommendation = {
   author: 'Marko Bozovic',
   text: 'Filip is an excellent software engineer with broad knowledge of both front-end and back-end technologies. His expertise in writing clean, robust and maintainable code helped the team to deliver complex but stable services and web applications. Apart from the technical knowledge, Filip is a great team player with outstanding communicational and presentational skills.',

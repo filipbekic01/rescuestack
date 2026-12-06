@@ -11,19 +11,10 @@ const outDir = resolve(root, 'public');
 
 const cards = [
   {
-    file: 'og-sr.png',
-    width: 1200,
-    height: 630,
-    kicker: 'Samostalna praksa · Novi Sad',
-    line1: 'Uvodim AI u svakodnevni rad tima.',
-    line2: 'Projekte koji su stali vraćam u <em>radno stanje</em>.',
-    foot: 'Fiksna cena, dogovorena unapred.',
-  },
-  {
     file: 'og-en.png',
     width: 1200,
     height: 630,
-    kicker: 'Solo practice · Novi Sad',
+    kicker: 'Remote from Europe',
     line1: 'AI in the day-to-day work of a team.',
     line2: 'Stalled projects, back to a <em>working state</em>.',
     foot: 'Fixed price, agreed upfront.',

@@ -11,7 +11,7 @@ import '../styles/global.css';
 
 import type { Copy } from '../i18n/types';
 import { brandName, contactEmail, githubUrl, linkedinUrl, personName, recommendation } from '../site';
-import { absoluteUrl, assetPath, localeHome, siteOrigin } from '../paths';
+import { absoluteUrl, assetPath, homePath, siteOrigin } from '../paths';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -25,22 +25,20 @@ interface Props {
 const { copy, noindex = false, title = copy.meta.title, description = copy.meta.description } =
   Astro.props;
 
-const srHome = absoluteUrl(localeHome('sr'));
-const enHome = absoluteUrl(localeHome('en'));
+const home = absoluteUrl(homePath());
 const pagePath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = new URL(pagePath, `${siteOrigin()}/`).href;
-const ogImage = absoluteUrl(assetPath(copy.locale === 'en' ? 'og-en.png' : 'og-sr.png'));
-const otherLocale = copy.locale === 'sr' ? 'en_GB' : 'sr_RS';
+const ogImage = absoluteUrl(assetPath('og-en.png'));
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': `${srHome}#website`,
+      '@id': `${home}#website`,
       name: brandName,
-      url: srHome,
-      inLanguage: ['sr-Latn', 'en'],
+      url: home,
+      inLanguage: 'en',
     },
     {
       '@type': 'WebPage',
@@ -48,15 +46,15 @@ const jsonLd = {
       url: canonical,
       name: title,
       description,
-      isPartOf: { '@id': `${srHome}#website` },
-      inLanguage: copy.htmlLang,
-      about: { '@id': `${srHome}#practice` },
+      isPartOf: { '@id': `${home}#website` },
+      inLanguage: 'en',
+      about: { '@id': `${home}#practice` },
     },
     {
       '@type': 'ProfessionalService',
-      '@id': `${srHome}#practice`,
+      '@id': `${home}#practice`,
       name: brandName,
-      url: srHome,
+      url: home,
       email: contactEmail,
       image: ogImage,
       description: copy.meta.description,
@@ -73,7 +71,7 @@ const jsonLd = {
           '@type': 'CollegeOrUniversity',
           name: 'Fakultet tehničkih nauka, Univerzitet u Novom Sadu',
         },
-        knowsLanguage: ['sr-Latn', 'en'],
+        knowsLanguage: ['en', 'sr'],
         homeLocation: {
           '@type': 'Place',
           name: 'Novi Sad',
@@ -118,9 +116,6 @@ const jsonLd = {
     <meta name="theme-color" content="#F4EFE6" />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="sr-Latn" href={srHome} />
-    <link rel="alternate" hreflang="en" href={enHome} />
-    <link rel="alternate" hreflang="x-default" href={srHome} />
     <link rel="me" href={githubUrl} />
     <link rel="icon" href={assetPath('favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={assetPath('favicon-32.png')} type="image/png" sizes="32x32" />
@@ -128,7 +123,6 @@ const jsonLd = {
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={brandName} />
     <meta property="og:locale" content={copy.ogLocale} />
-    <meta property="og:locale:alternate" content={otherLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

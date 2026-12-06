@@ -374,10 +374,11 @@ a.button.header-book {
   font-weight: 500;
 }
 
-.boundary-note {
+.remote-note {
   margin: 1.15rem 0 0;
-  color: var(--muted);
-  font-size: 0.92rem;
+  max-width: 40rem;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
 }
 
 .brief {
@@ -601,17 +602,19 @@ a.button.header-book {
 }
 
 .step-num {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.6rem;
+  height: 2.6rem;
   display: grid;
   place-items: center;
   margin-bottom: 0.8rem;
   border: 1px solid var(--ink);
   background: var(--paper);
-  font-family: var(--display);
-  font-style: italic;
-  font-weight: 520;
-  font-size: 1.05rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 560;
+  font-size: 0.95rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.02em;
 }
 
 .step h3 {
@@ -932,11 +935,12 @@ a.button.header-book {
   .steps::before {
     content: "";
     position: absolute;
-    top: 1.25rem;
+    top: 1.3rem;
     left: 0;
     right: 0;
     height: 1px;
     background: var(--line);
+    z-index: 0;
   }
 
   .step-num {

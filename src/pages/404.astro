@@ -1,17 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { sr } from '../i18n/sr';
-import { localeHome } from '../paths';
+import { en } from '../i18n/en';
+import { homePath } from '../paths';
 ---
 
-<Base copy={sr} noindex title="RescueStack — 404" description="Ova stranica ne postoji. This page does not exist.">
+<Base copy={en} noindex title="RescueStack — 404" description="This page does not exist.">
   <section class="missing wrap">
     <p class="eyebrow">404</p>
-    <h1>Ova stranica ne postoji.</h1>
-    <p lang="en">This page does not exist.</p>
+    <h1>This page does not exist.</h1>
     <div class="missing-links">
-      <a href={localeHome('sr')}>Na početnu</a>
-      <a href={localeHome('en')} lang="en">English home</a>
+      <a href={homePath()}>Back to the start</a>
     </div>
   </section>
 </Base>

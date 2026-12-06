@@ -2,7 +2,7 @@
 
 Marketing site for [RescueStack](https://filipbekic01.github.io/rescuestack/), Filip Bekić’s solo practice in Novi Sad. Two kinds of work: helping a team adopt AI in day-to-day work and software development, and using AI to get a stalled or late project back to a working version.
 
-The site is static HTML built with [Astro](https://astro.build). Serbian in Latin script is the default (`/`). English is at `/en/`.
+The site is static HTML built with [Astro](https://astro.build). It is English only, written for engineering leaders in the US and Australia. Filip is based in Novi Sad, Serbia, and works remotely.
 
 ## Develop
 
@@ -15,8 +15,7 @@ npm run dev
 
 Defaults match the GitHub Pages project URL, so the dev server is mounted at the base path:
 
-- Serbian: http://localhost:4321/rescuestack/
-- English: http://localhost:4321/rescuestack/en/
+http://localhost:4321/rescuestack/
 
 To preview at the domain root (as on a custom domain):
 
@@ -24,7 +23,7 @@ To preview at the domain root (as on a custom domain):
 BASE_PATH=/ npm run dev
 ```
 
-Then open http://localhost:4321/ and http://localhost:4321/en/.
+Then open http://localhost:4321/.
 
 ## Build
 
@@ -42,7 +41,7 @@ npm run preview
 
 The public email is a single constant, `contactEmail`, in [`src/site.ts`](src/site.ts). Change it there and every mailto link and visible address updates.
 
-Copy for the two languages lives in [`src/i18n/sr.ts`](src/i18n/sr.ts) and [`src/i18n/en.ts`](src/i18n/en.ts).
+Page copy lives in [`src/i18n/en.ts`](src/i18n/en.ts).
 
 ## Site URL and base path
 
