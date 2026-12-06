@@ -8,20 +8,18 @@ interface Props {
 
 const { copy } = Astro.props;
 const { process, ids } = copy;
-const stepNumbers = ['01', '02', '03', '04'];
 ---
 
-<Section id={ids.process} index={process.index} label={process.label}>
+<Section id={ids.process}>
   <h2>{process.title}</h2>
-  <div class="steps">
+  <ol class="steps">
     {
-      process.steps.map((step, index) => (
-        <article class="step">
-          <p class="step-num">{stepNumbers[index]}</p>
+      process.steps.map((step) => (
+        <li>
           <h3>{step.title}</h3>
           <p>{step.body}</p>
-        </article>
+        </li>
       ))
     }
-  </div>
+  </ol>
 </Section>

@@ -10,7 +10,7 @@ const { copy } = Astro.props;
 const { faq, ids } = copy;
 ---
 
-<Section id={ids.faq} index={faq.index} label={faq.label}>
+<Section id={ids.faq}>
   <h2>{faq.title}</h2>
   <div class="faq-list">
     {

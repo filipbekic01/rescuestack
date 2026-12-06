@@ -10,20 +10,17 @@ const { copy } = Astro.props;
 const { offers, ids } = copy;
 ---
 
-<Section id={ids.offers} index={offers.index} label={offers.label}>
+<Section id={ids.offers}>
   <h2>{offers.title}</h2>
   <p class="intro">{offers.intro}</p>
-  <div class="offers">
+  <div class="stack">
     {
       offers.items.map((item) => (
-        <article id={item.id} class:list={['offer', `offer-${item.variant}`]}>
-          <div class="offer-head">
-            {item.kicker && <p class="offer-kicker">{item.kicker}</p>}
-            <div class="offer-title-row">
-              <h3>{item.name}</h3>
-              <p class="offer-duration">{item.duration}</p>
-            </div>
-          </div>
+        <article id={item.id}>
+          <h3>
+            {item.name}
+            <span class="duration"> · {item.duration}</span>
+          </h3>
           <p>{item.body}</p>
         </article>
       ))

@@ -11,15 +11,9 @@ const { copy } = Astro.props;
 const { contact, ids } = copy;
 ---
 
-<Section id={ids.contact} index={contact.index} label={contact.label} tone="moss">
+<Section id={ids.contact}>
   <h2>{contact.title}</h2>
   <p class="intro">{contact.lead}</p>
-  <p class="write-to">{contact.writeTo}</p>
-  <a class="contact-email" href={mailto()}>{contactEmail}</a>
-  <div>
-    <a class="button button-light" href={mailto(contact.subject)}>
-      {contact.primary}
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-  </div>
+  <p><a class="contact-mail" href={mailto()}>{contactEmail}</a></p>
+  <p><a class="button" href={mailto(contact.subject)}>{contact.primary}</a></p>
 </Section>

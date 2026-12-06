@@ -1,7 +1,6 @@
 ---
 import type { Copy } from '../i18n/types';
 import { homePath } from '../paths';
-import Mark from './Mark.astro';
 import NavLinks from './NavLinks.astro';
 
 interface Props {
@@ -13,36 +12,10 @@ const { copy } = Astro.props;
 
 <header class="header">
   <div class="wrap header-inner">
-    <a class="logo" href={homePath()}>
-      <Mark />
-      <span>RescueStack</span>
-    </a>
-
-    <nav class="desktop-nav" aria-label={copy.nav.sections}>
+    <a class="logo" href={homePath()}>RescueStack</a>
+    <nav class="nav" aria-label={copy.nav.sections}>
       <NavLinks copy={copy} />
+      <a class="button" href={`#${copy.ids.contact}`}>{copy.nav.book}</a>
     </nav>
-
-    <details class="mobile-nav">
-      <summary>{copy.nav.menu}</summary>
-      <nav aria-label={copy.nav.sections}>
-        <NavLinks copy={copy} />
-      </nav>
-    </details>
-
-    <a class="button button-small header-book" href={`#${copy.ids.contact}`}>
-      {copy.nav.book}
-    </a>
   </div>
 </header>
-
-<script>
-  const menu = document.querySelector('.mobile-nav');
-  if (menu) {
-    menu.addEventListener('click', (event) => {
-      const target = event.target;
-      if (target instanceof Element && target.closest('a')) {
-        menu.removeAttribute('open');
-      }
-    });
-  }
-</script>

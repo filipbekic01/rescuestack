@@ -1,9 +1,5 @@
-export type OfferVariant = 'standard' | 'feature' | 'light';
-
 export type Offer = {
   id: string;
-  variant: OfferVariant;
-  kicker?: string;
   name: string;
   duration: string;
   body: string;
@@ -43,42 +39,30 @@ export type Copy = {
     contact: string;
   };
   hero: {
-    kicker: string;
-    line1: string;
-    line2Before: string;
-    line2Em: string;
-    line2After: string;
+    title: string;
     lead: string;
     primary: string;
     subject: string;
     hint: string;
-    briefTitle: string;
     principle: string;
     remote: string;
   };
   problems: {
-    index: string;
-    label: string;
     title: string;
     intro: string;
     items: { title: string; body: string }[];
   };
   offers: {
-    index: string;
-    label: string;
     title: string;
     intro: string;
     items: Offer[];
   };
   process: {
-    index: string;
-    label: string;
     title: string;
     steps: { title: string; body: string }[];
   };
   about: {
-    index: string;
-    label: string;
+    title: string;
     name: string;
     photoAlt: string;
     paragraphs: string[];
@@ -87,19 +71,14 @@ export type Copy = {
     quoteLabel: string;
   };
   faq: {
-    index: string;
-    label: string;
     title: string;
     items: { q: string; a: string }[];
   };
   contact: {
-    index: string;
-    label: string;
     title: string;
     lead: string;
     primary: string;
     subject: string;
-    writeTo: string;
   };
   footer: {
     practice: string;

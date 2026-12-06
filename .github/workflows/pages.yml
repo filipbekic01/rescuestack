@@ -48,11 +48,11 @@ jobs:
           grep -q 'lang="en"' dist/index.html
           grep -q 'filip1994sm@gmail.com' dist/index.html
           grep -q 'working state' dist/index.html
-          grep -q '>01<' dist/index.html
-          grep -q '>02<' dist/index.html
-          grep -q '>03<' dist/index.html
-          grep -q '>04<' dist/index.html
           grep -q 'Offers' dist/index.html
+          if grep -R --include='*.html' --include='*.css' -q -e Fraunces -e Outfit dist; then
+            echo "Old display fonts are still in the build." >&2
+            exit 1
+          fi
           grep -q 'Australian' dist/index.html
           grep -q 'https://filipbekic01.github.io/rescuestack/' dist/index.html
           grep -q 'Marko Bozovic' dist/index.html

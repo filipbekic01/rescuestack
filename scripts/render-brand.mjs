@@ -5,8 +5,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const fonts = resolve(root, 'node_modules/@fontsource-variable/fraunces/files');
-const outfit = resolve(root, 'node_modules/@fontsource/outfit/files');
+const sans = resolve(root, 'node_modules/@fontsource/source-sans-3/files');
+const serif = resolve(root, 'node_modules/@fontsource/source-serif-4/files');
 const outDir = resolve(root, 'public');
 
 const cards = [
@@ -14,10 +14,9 @@ const cards = [
     file: 'og-en.png',
     width: 1200,
     height: 630,
-    kicker: 'Remote from Europe',
-    line1: 'AI in the day-to-day work of a team.',
-    line2: 'Stalled projects, back to a <em>working state</em>.',
-    foot: 'Fixed price, agreed upfront.',
+    line1: 'I put AI into the daily work of a team.',
+    line2: 'I get stalled projects back to a working state.',
+    foot: 'Filip Bekić · Novi Sad · remote',
   },
 ];
 
@@ -32,12 +31,10 @@ const extRange = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+
 
 function css() {
   return [
-    fontFace('Fraunces', `${fonts}/fraunces-latin-opsz-normal.woff2`, '', 'normal', latinRange),
-    fontFace('Fraunces', `${fonts}/fraunces-latin-ext-opsz-normal.woff2`, '', 'normal', extRange),
-    fontFace('Fraunces', `${fonts}/fraunces-latin-opsz-italic.woff2`, '', 'italic', latinRange),
-    fontFace('Fraunces', `${fonts}/fraunces-latin-ext-opsz-italic.woff2`, '', 'italic', extRange),
-    fontFace('Outfit', `${outfit}/outfit-latin-500-normal.woff2`, '500', 'normal', latinRange),
-    fontFace('Outfit', `${outfit}/outfit-latin-ext-500-normal.woff2`, '500', 'normal', extRange),
+    fontFace('Source Serif 4', `${serif}/source-serif-4-latin-600-normal.woff2`, '600', 'normal', latinRange),
+    fontFace('Source Sans 3', `${sans}/source-sans-3-latin-400-normal.woff2`, '400', 'normal', latinRange),
+    fontFace('Source Sans 3', `${sans}/source-sans-3-latin-600-normal.woff2`, '600', 'normal', latinRange),
+    fontFace('Source Sans 3', `${sans}/source-sans-3-latin-ext-400-normal.woff2`, '400', 'normal', extRange),
   ].join('');
 }
 
@@ -48,27 +45,17 @@ function cardHtml(card) {
 <meta charset="utf-8">
 <style>
 ${css()}
-html,body{margin:0;width:${card.width}px;height:${card.height}px;overflow:hidden;background:#f4efe6;color:#1c1915}
-body{font-family:Outfit,sans-serif}
-.frame{box-sizing:border-box;height:100%;padding:64px 72px;display:flex;flex-direction:column;border-top:14px solid #9a3412}
-.brand{display:flex;align-items:center;gap:16px;font-family:Fraunces,Georgia,serif;font-size:42px;font-weight:560;letter-spacing:-0.03em}
-.kicker{margin-top:54px;font-size:18px;letter-spacing:0.16em;text-transform:uppercase;color:#5c5348}
-h1{margin:18px 0 0;font-family:Fraunces,Georgia,serif;font-weight:560;font-size:64px;line-height:1.02;letter-spacing:-0.03em;max-width:16em}
-h1 em{font-style:italic;font-weight:500;color:#9a3412}
-.foot{margin-top:auto;font-size:26px;font-weight:500}
+html,body{margin:0;width:${card.width}px;height:${card.height}px;overflow:hidden;background:#fafafa;color:#1a1a1a}
+body{font-family:"Source Sans 3",sans-serif}
+.frame{box-sizing:border-box;height:100%;padding:72px 80px;display:flex;flex-direction:column}
+.brand{font-size:28px;font-weight:600}
+h1{margin:48px 0 0;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:58px;line-height:1.2;letter-spacing:-0.015em;max-width:16em}
+.foot{margin-top:auto;font-size:24px;color:#3f3f3f}
 </style>
 </head>
 <body>
   <div class="frame">
-    <div class="brand">
-      <svg width="46" height="46" viewBox="0 0 36 36" aria-hidden="true">
-        <rect x="1" y="4" width="30" height="6" rx="1" fill="#1c1915"></rect>
-        <rect x="7" y="15" width="28" height="6" rx="1" fill="#9a3412"></rect>
-        <rect x="1" y="26" width="22" height="6" rx="1" fill="#1c1915"></rect>
-      </svg>
-      RescueStack
-    </div>
-    <p class="kicker">${card.kicker}</p>
+    <p class="brand">RescueStack</p>
     <h1>${card.line1}<br>${card.line2}</h1>
     <p class="foot">${card.foot}</p>
   </div>
@@ -82,16 +69,12 @@ function iconHtml(size) {
 <head>
 <meta charset="utf-8">
 <style>
-html,body{margin:0;width:${size}px;height:${size}px;overflow:hidden;background:#1c1915}
-body{display:grid;place-items:center}
+html,body{margin:0;width:${size}px;height:${size}px;overflow:hidden;background:#1a1a1a;color:#fafafa}
+body{display:grid;place-items:center;font-family:Georgia,serif;font-size:${Math.round(size * 0.62)}px}
 </style>
 </head>
 <body>
-<svg width="${Math.round(size * 0.68)}" height="${Math.round(size * 0.68)}" viewBox="0 0 32 32" aria-hidden="true">
-  <rect x="4" y="5" width="24" height="5" rx="1" fill="#f4efe6"></rect>
-  <rect x="8" y="13.5" width="20" height="5" rx="1" fill="#e7a08a"></rect>
-  <rect x="4" y="22" width="15" height="5" rx="1" fill="#f4efe6"></rect>
-</svg>
+R
 </body>
 </html>`;
 }

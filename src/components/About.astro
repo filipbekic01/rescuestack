@@ -17,22 +17,22 @@ const links = {
 } as const;
 ---
 
-<Section id={ids.about} index={about.index} label={about.label}>
-  <div class="about-layout">
-    <div class="about-copy">
-      <div class="about-intro">
-        <img
-          class="portrait"
-          src={assetPath('filip.jpg')}
-          width="200"
-          height="200"
-          alt={about.photoAlt}
-        />
-        <h2 class="about-name">{about.name}</h2>
-      </div>
-      {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-      <p class="boundary">{about.boundary}</p>
-    </div>
+<Section id={ids.about}>
+  <h2>{about.title}</h2>
+  <div class="who">
+    <img
+      class="portrait"
+      src={assetPath('filip.jpg')}
+      width="200"
+      height="200"
+      alt={about.photoAlt}
+    />
+    <p class="name">{about.name}</p>
+  </div>
+  <div>
+    {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <p>{about.boundary}</p>
+  </div>
     <dl class="facts">
       {
         about.facts.map((fact) => (
@@ -51,7 +51,6 @@ const links = {
         ))
       }
     </dl>
-  </div>
   <figure class="quote">
     <blockquote lang="en">
       <p>{recommendation.text}</p>

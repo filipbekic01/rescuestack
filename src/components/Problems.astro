@@ -10,20 +10,17 @@ const { copy } = Astro.props;
 const { problems, ids } = copy;
 ---
 
-<Section id={ids.problems} index={problems.index} label={problems.label}>
+<Section id={ids.problems}>
   <h2>{problems.title}</h2>
   <p class="intro">{problems.intro}</p>
-  <div>
+  <ul class="stack">
     {
-      problems.items.map((item, index) => (
-        <article class="problem">
-          <p class="problem-num">{String(index + 1).padStart(2, '0')}</p>
-          <div>
-            <h3>{item.title}</h3>
-            <p>{item.body}</p>
-          </div>
-        </article>
+      problems.items.map((item) => (
+        <li>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </li>
       ))
     }
-  </div>
+  </ul>
 </Section>
