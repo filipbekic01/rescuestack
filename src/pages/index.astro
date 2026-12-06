@@ -1,13 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
 import Logo from '../components/Logo.astro';
+import portrait from '../assets/filip.jpg';
 import { site, nav, proof, services, process, work, timeline, stack, faq } from '../site';
 
 const year = new Date().getFullYear();
-const initials = site.owner
-  .split(' ')
-  .map((part) => part[0])
-  .join('');
 ---
 
 <Base>
@@ -41,6 +39,13 @@ const initials = site.owner
                 Tell me about your project <span class="arrow" aria-hidden="true">→</span>
               </a>
               <a class="btn btn--ghost" href="#work">See my work</a>
+            </div>
+            <div class="hero__person">
+              <Image src={portrait} alt={site.owner} width={56} height={56} densities={[1, 2, 3]} loading="eager" />
+              <p>
+                <strong>{site.owner}</strong> · {site.location}<br />
+                {site.availability}
+              </p>
             </div>
           </div>
 
@@ -195,7 +200,9 @@ const initials = site.owner
 
         <div class="about">
           <div class="about__card">
-            <div class="avatar" aria-hidden="true">{initials}</div>
+            <div class="avatar">
+              <Image src={portrait} alt={`Portrait of ${site.owner}`} width={220} height={220} densities={[1, 2]} />
+            </div>
             <p class="about__name">{site.owner}</p>
             <p class="about__where">{site.location}</p>
           </div>
@@ -269,12 +276,19 @@ const initials = site.owner
         <h2>Tell me what's stuck.</h2>
         <p>
           Send a few lines about your business and what you need the software to do. I read every message myself and
-          reply within a couple of days.
+          reply within a couple of days. {site.availability}
         </p>
         <div class="contact__actions">
           <a class="btn btn--accent" href={site.linkedin} target="_blank" rel="noopener">
             Message me on LinkedIn <span class="arrow" aria-hidden="true">→</span>
           </a>
+          {
+            site.booking && (
+              <a class="btn btn--ghost" href={site.booking} target="_blank" rel="noopener">
+                Book a call
+              </a>
+            )
+          }
           {
             site.email && (
               <a class="btn btn--ghost" href={`mailto:${site.email}`}>

@@ -8,10 +8,14 @@ export const site = {
   description:
     'Filip Bekić builds new software, extends existing products and rescues stalled projects, using AI to show results within the first five days. 10 years of engineering, ex-Microsoft, startup CTO.',
   location: 'Novi Sad, Serbia',
+  // Shown next to the photo and in the contact section.
+  availability: 'Working with teams in the US and Australia. Calls are scheduled around your time zone.',
   // Primary call to action. Leave `email` empty to hide the email button.
   linkedin: 'https://www.linkedin.com/in/filipbekic01/',
   github: 'https://github.com/filipbekic01',
   email: '',
+  // Link to a booking page (Calendly, Cal.com). Leave empty to hide the button.
+  booking: '',
 };
 
 export const nav = [
@@ -52,7 +56,7 @@ export const services = [
     title: 'Rescue',
     lead: 'A stalled project, moving again.',
     body: 'The agency went quiet, the developer left, or the release keeps slipping. I read the code, tell you plainly what state it is in, and get it shipping.',
-    points: ['Code and architecture audit', 'Stabilising builds and deploys', 'Finishing half-built features', 'Taking over from a previous team'],
+    points: ['Code and architecture audit', 'Getting builds and deploys stable', 'Finishing half-built features', 'Taking over from a previous team'],
   },
 ];
 

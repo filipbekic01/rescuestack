@@ -264,6 +264,29 @@ a {
   margin-top: 36px;
 }
 
+.hero__person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 30em;
+  margin-top: 36px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.hero__person img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--accent);
+}
+.hero__person strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 /* Report card */
 .report {
   background: var(--ink);
@@ -612,6 +635,13 @@ a {
 .about__where {
   margin-top: 4px;
   color: var(--muted);
+}
+.about__avail {
+  max-width: 220px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 .about__text p {
   font-size: 1.1875rem;
