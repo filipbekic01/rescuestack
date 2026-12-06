@@ -6,9 +6,80 @@ import portrait from '../assets/filip.jpg';
 import { site, nav, proof, services, process, work, timeline, stack, faq } from '../site';
 
 const year = new Date().getFullYear();
+
+// Structured data: tells search engines and AI crawlers who this is, what is
+// offered and where, in a form they can read without parsing the page.
+const personId = `${site.url}/#filip`;
+const businessId = `${site.url}/#business`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    url: site.url,
+    name: site.name,
+    description: site.description,
+    inLanguage: 'en',
+    publisher: { '@id': businessId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': personId,
+    name: site.owner,
+    url: site.url,
+    image: `${site.url}/filip-bekic.jpg`,
+    email: site.email,
+    jobTitle: 'Software engineer and consultant',
+    description: 'Engineer with ten years of experience. Former Microsoft software engineer, CTO and co-founder of MyDesigns.io.',
+    address: { '@type': 'PostalAddress', addressLocality: 'Novi Sad', addressCountry: 'RS' },
+    knowsAbout: stack,
+    sameAs: [site.linkedin, site.github],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': businessId,
+    name: site.name,
+    url: site.url,
+    image: `${site.url}/og.png`,
+    logo: `${site.url}/icon-512.png`,
+    email: site.email,
+    description: site.description,
+    founder: { '@id': personId },
+    areaServed: [
+      { '@type': 'Country', name: 'United States' },
+      { '@type': 'Country', name: 'Australia' },
+    ],
+    address: { '@type': 'PostalAddress', addressLocality: 'Novi Sad', addressCountry: 'RS' },
+    sameAs: [site.linkedin, site.github],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Services',
+      itemListElement: services.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: `${service.title}: ${service.lead}`,
+          description: service.body,
+          provider: { '@id': businessId },
+        },
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
 ---
 
-<Base>
+<Base jsonLd={jsonLd}>
   <header class="header">
     <div class="wrap header__inner">
       <a class="brand" href="/" aria-label={`${site.name} home`}>
@@ -57,15 +128,15 @@ const year = new Date().getFullYear();
             <div class="report__body">
               <p class="report__heading">Where it started</p>
               <ul class="report__list report__list--bad">
-                <li><span class="mark">✕</span><span>Build broken on main</span></li>
-                <li><span class="mark">✕</span><span>Last deploy 147 days ago</span></li>
-                <li><span class="mark">✕</span><span>One person knew how it worked. They left.</span></li>
+                <li><span class="mark" aria-hidden="true">✕</span><span>Build broken on main</span></li>
+                <li><span class="mark" aria-hidden="true">✕</span><span>Last deploy 147 days ago</span></li>
+                <li><span class="mark" aria-hidden="true">✕</span><span>One person knew how it worked. They left.</span></li>
               </ul>
               <p class="report__heading">What happened next</p>
               <ul class="report__list report__list--good">
-                <li><span class="mark">D1</span><span>Audit delivered, plan agreed</span></li>
-                <li><span class="mark">D3</span><span>Builds green, deploys automated</span></li>
-                <li><span class="mark">D5</span><span>First stalled feature live</span></li>
+                <li><span class="mark">Day 1</span><span>Audit delivered, plan agreed</span></li>
+                <li><span class="mark">Day 3</span><span>Builds green, deploys automated</span></li>
+                <li><span class="mark">Day 5</span><span>First stalled feature live</span></li>
               </ul>
             </div>
             <figcaption class="report__foot">
@@ -275,12 +346,12 @@ const year = new Date().getFullYear();
         <p class="mono">Get in touch</p>
         <h2>Tell me what's stuck.</h2>
         <p>
-          Send a few lines about your business and what you need the software to do. I read every message myself and
+          Email me a few lines about your business and what you need the software to do. I read every message myself and
           reply within a couple of days. {site.availability}
         </p>
         <div class="contact__actions">
-          <a class="btn btn--accent" href={site.linkedin} target="_blank" rel="noopener">
-            Message me on LinkedIn <span class="arrow" aria-hidden="true">→</span>
+          <a class="btn btn--accent" href={`mailto:${site.email}`}>
+            {site.email} <span class="arrow" aria-hidden="true">→</span>
           </a>
           {
             site.booking && (
@@ -289,14 +360,8 @@ const year = new Date().getFullYear();
               </a>
             )
           }
-          {
-            site.email && (
-              <a class="btn btn--ghost" href={`mailto:${site.email}`}>
-                {site.email}
-              </a>
-            )
-          }
-          <a class="btn btn--ghost" href={site.github} target="_blank" rel="noopener">See my code on GitHub</a>
+          <a class="btn btn--ghost" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn--ghost" href={site.github} target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </section>
@@ -306,6 +371,7 @@ const year = new Date().getFullYear();
     <div class="wrap footer__inner mono">
       <span>© {year} {site.name} · {site.owner} · {site.location}</span>
       <span class="footer__links">
+        <a href={`mailto:${site.email}`}>Email</a>
         <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
         <a href={site.github} target="_blank" rel="noopener">GitHub</a>
         <a href="#main">Back to top ↑</a>

@@ -7,6 +7,9 @@
   --line: #d3cdbe;
   --accent: #f0441a;
   --accent-dark: #c93310;
+  /* Darker accents that keep 4.5:1 contrast for small text and white-on-accent buttons. */
+  --accent-strong: #cf3a12;
+  --accent-deep: #b82e0e;
   --ok: #1f7a4d;
 
   --font-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
@@ -125,8 +128,8 @@ a {
     transform 0.18s ease;
 }
 .btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
   color: #fff;
 }
 .btn:active {
@@ -139,13 +142,13 @@ a {
   transform: translateX(3px);
 }
 .btn--accent {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
   color: #fff;
 }
 .btn--accent:hover {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
 }
 .btn--ghost {
   background: transparent;
@@ -330,7 +333,7 @@ a {
 }
 .report__list li {
   display: grid;
-  grid-template-columns: 34px 1fr;
+  grid-template-columns: 52px 1fr;
   gap: 8px;
   padding: 7px 0;
   border-top: 1px dashed #34322a;
@@ -355,7 +358,7 @@ a {
   align-items: center;
   gap: 10px;
   padding: 14px 20px;
-  background: var(--accent);
+  background: var(--accent-strong);
   color: #fff;
   font-weight: 600;
 }
@@ -404,7 +407,7 @@ a {
 }
 .section__label {
   padding-top: 0.9em;
-  color: var(--accent);
+  color: var(--accent-dark);
 }
 .section__title {
   max-width: 17em;

@@ -1,7 +1,9 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
-// Set `site` to the production URL once the domain is live; it is used for
-// canonical links and social preview tags.
+// `site` is the production URL. It is used for canonical links, social
+// preview tags and the sitemap.
 export default defineConfig({
-  // site: 'https://example.com',
+  site: 'https://rescuestackhq.com',
+  integrations: [sitemap()],
 });

@@ -4,16 +4,17 @@
 export const site = {
   name: 'RescueStack',
   owner: 'Filip Bekić',
-  title: 'RescueStack — AI-driven software builds, extensions and rescues',
+  url: 'https://rescuestackhq.com',
+  title: 'RescueStack — AI Software Development and Project Rescue',
   description:
-    'Filip Bekić builds new software, extends existing products and rescues stalled projects, using AI to show results within the first five days. 10 years of engineering, ex-Microsoft, startup CTO.',
+    'Filip Bekić builds, extends and rescues software with AI, with results in the first five days. 10 years of engineering, ex-Microsoft, startup CTO.',
   location: 'Novi Sad, Serbia',
   // Shown next to the photo and in the contact section.
   availability: 'Working with teams in the US and Australia. Calls are scheduled around your time zone.',
-  // Primary call to action. Leave `email` empty to hide the email button.
+  // Email is the primary way to get in touch; LinkedIn and GitHub are secondary.
   linkedin: 'https://www.linkedin.com/in/filipbekic01/',
   github: 'https://github.com/filipbekic01',
-  email: '',
+  email: 'filip@rescuestackhq.com',
   // Link to a booking page (Calendly, Cal.com). Leave empty to hide the button.
   booking: '',
 };
