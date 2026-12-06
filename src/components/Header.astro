@@ -1,0 +1,68 @@
+---
+import type { Copy } from '../i18n/types';
+import { localeHome } from '../paths';
+import Mark from './Mark.astro';
+import NavLinks from './NavLinks.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+
+const languages = [
+  { id: 'sr' as const, label: 'SR', lang: 'sr-Latn' },
+  { id: 'en' as const, label: 'EN', lang: 'en' },
+];
+---
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="logo" href={localeHome(copy.locale)}>
+      <Mark />
+      <span>RescueStack</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label={copy.nav.sections}>
+      <NavLinks copy={copy} />
+    </nav>
+
+    <details class="mobile-nav">
+      <summary>{copy.nav.menu}</summary>
+      <nav aria-label={copy.nav.sections}>
+        <NavLinks copy={copy} />
+      </nav>
+    </details>
+
+    <nav class="langs" aria-label={copy.nav.languages}>
+      {
+        languages.map((item) => (
+          <a
+            href={localeHome(item.id)}
+            hreflang={item.lang}
+            lang={item.lang}
+            aria-current={item.id === copy.locale ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a class="button button-small header-book" href={`#${copy.ids.contact}`}>
+      {copy.nav.book}
+    </a>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector('.mobile-nav');
+  if (menu) {
+    menu.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('a')) {
+        menu.removeAttribute('open');
+      }
+    });
+  }
+</script>

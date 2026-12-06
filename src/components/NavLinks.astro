@@ -1,0 +1,24 @@
+---
+import type { Copy } from '../i18n/types';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+
+const links = [
+  [copy.ids.problems, copy.nav.problems],
+  [copy.ids.offers, copy.nav.offers],
+  [copy.ids.process, copy.nav.process],
+  [copy.ids.about, copy.nav.about],
+  [copy.ids.faq, copy.faq.title],
+  [copy.ids.contact, copy.nav.contact],
+] as const;
+---
+
+{
+  links.map(([id, label]) => (
+    <a href={`#${id}`}>{label}</a>
+  ))
+}

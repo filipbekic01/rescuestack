@@ -1,0 +1,59 @@
+---
+import type { Copy } from '../i18n/types';
+import { contactEmail, mailto } from '../site';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { hero, offers } = copy;
+---
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">
+      <span class="dot" aria-hidden="true"></span>
+      {hero.kicker}
+    </p>
+    <h1>
+      <span class="h1-line">{hero.line1}</span>
+      <span class="h1-line">
+        {hero.line2Before}<em>{hero.line2Em}</em>{hero.line2After}
+      </span>
+    </h1>
+    <div class="hero-grid">
+      <div>
+        <p class="lead">{hero.lead}</p>
+        <div class="actions">
+          <a class="button" href={mailto(hero.subject)}>
+            {hero.primary}
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <p class="hint">
+            <a href={mailto()}>{contactEmail}</a>
+            <span aria-hidden="true"> · </span>
+            {hero.hint}
+          </p>
+        </div>
+        <p class="boundary-note">{hero.boundary}</p>
+      </div>
+      <aside class="brief" aria-label={hero.briefTitle}>
+        <p class="brief-kicker">{hero.briefTitle}</p>
+        <ol>
+          {
+            offers.items.map((item) => (
+              <li data-variant={item.variant}>
+                <a href={`#${item.id}`}>
+                  <span class="brief-name">{item.name}</span>
+                  <span class="brief-duration">{item.duration}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="brief-foot">{hero.principle}</p>
+      </aside>
+    </div>
+  </div>
+</section>

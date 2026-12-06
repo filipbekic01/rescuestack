@@ -1,0 +1,29 @@
+---
+import type { Copy } from '../i18n/types';
+import Section from './Section.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { problems, ids } = copy;
+---
+
+<Section id={ids.problems} index={problems.index} label={problems.label}>
+  <h2>{problems.title}</h2>
+  <p class="intro">{problems.intro}</p>
+  <div>
+    {
+      problems.items.map((item, index) => (
+        <article class="problem">
+          <p class="problem-num">{String(index + 1).padStart(2, '0')}</p>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Section>

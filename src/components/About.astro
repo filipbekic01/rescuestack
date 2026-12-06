@@ -1,0 +1,65 @@
+---
+import type { Copy } from '../i18n/types';
+import { githubUrl, linkedinUrl, recommendation } from '../site';
+import { assetPath } from '../paths';
+import Section from './Section.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { about, ids } = copy;
+
+const links = {
+  github: githubUrl,
+  linkedin: linkedinUrl,
+} as const;
+---
+
+<Section id={ids.about} index={about.index} label={about.label}>
+  <div class="about-layout">
+    <div class="about-copy">
+      <div class="about-intro">
+        <img
+          class="portrait"
+          src={assetPath('filip.jpg')}
+          width="200"
+          height="200"
+          alt={about.photoAlt}
+        />
+        <h2 class="about-name">{about.name}</h2>
+      </div>
+      {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="boundary">{about.boundary}</p>
+    </div>
+    <dl class="facts">
+      {
+        about.facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>
+              {fact.kind === 'github' || fact.kind === 'linkedin' ? (
+                <a href={links[fact.kind]} rel="me">
+                  {fact.value}
+                </a>
+              ) : (
+                fact.value
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+  <figure class="quote">
+    <blockquote lang="en">
+      <p>{recommendation.text}</p>
+    </blockquote>
+    <figcaption>
+      {recommendation.author}
+      <span aria-hidden="true"> · </span>
+      <a href={linkedinUrl}>{about.quoteLabel}</a>
+    </figcaption>
+  </figure>
+</Section>

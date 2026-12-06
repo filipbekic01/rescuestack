@@ -1,0 +1,32 @@
+---
+import type { Copy } from '../i18n/types';
+import Section from './Section.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { offers, ids } = copy;
+---
+
+<Section id={ids.offers} index={offers.index} label={offers.label}>
+  <h2>{offers.title}</h2>
+  <p class="intro">{offers.intro}</p>
+  <div class="offers">
+    {
+      offers.items.map((item) => (
+        <article id={item.id} class:list={['offer', `offer-${item.variant}`]}>
+          <div class="offer-head">
+            {item.kicker && <p class="offer-kicker">{item.kicker}</p>}
+            <div class="offer-title-row">
+              <h3>{item.name}</h3>
+              <p class="offer-duration">{item.duration}</p>
+            </div>
+          </div>
+          <p>{item.body}</p>
+        </article>
+      ))
+    }
+  </div>
+</Section>

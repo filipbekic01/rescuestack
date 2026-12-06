@@ -1,0 +1,25 @@
+---
+import type { Copy } from '../i18n/types';
+import Section from './Section.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { faq, ids } = copy;
+---
+
+<Section id={ids.faq} index={faq.index} label={faq.label}>
+  <h2>{faq.title}</h2>
+  <div class="faq-list">
+    {
+      faq.items.map((item) => (
+        <details name="faq">
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</Section>

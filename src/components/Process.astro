@@ -1,0 +1,26 @@
+---
+import type { Copy } from '../i18n/types';
+import Section from './Section.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { process, ids } = copy;
+---
+
+<Section id={ids.process} index={process.index} label={process.label}>
+  <h2>{process.title}</h2>
+  <div class="steps">
+    {
+      process.steps.map((step, index) => (
+        <article class="step">
+          <p class="step-num">{String(index + 1).padStart(2, '0')}</p>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </article>
+      ))
+    }
+  </div>
+</Section>

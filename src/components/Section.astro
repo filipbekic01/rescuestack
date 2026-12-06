@@ -1,0 +1,22 @@
+---
+interface Props {
+  id: string;
+  index: string;
+  label: string;
+  tone?: 'default' | 'moss';
+}
+
+const { id, index, label, tone = 'default' } = Astro.props;
+---
+
+<section id={id} class:list={['section', tone === 'moss' && 'section-moss']}>
+  <div class="wrap section-grid">
+    <p class="section-index">
+      <strong>{index}</strong>
+      <span>{label}</span>
+    </p>
+    <div class="section-body">
+      <slot />
+    </div>
+  </div>
+</section>

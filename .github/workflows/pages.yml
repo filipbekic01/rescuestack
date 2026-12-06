@@ -1,0 +1,84 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+        env:
+          # Live Pages project URL. When rescuestackhq.com serves the site, set
+          # SITE_URL to https://rescuestackhq.com and BASE_PATH to /.
+          SITE_URL: https://filipbekic01.github.io
+          BASE_PATH: /rescuestack
+
+      - name: Check built pages
+        run: |
+          test -f dist/index.html
+          test -f dist/en/index.html
+          test -f dist/404.html
+          grep -q 'lang="sr-Latn"' dist/index.html
+          grep -q 'lang="en"' dist/en/index.html
+          grep -q 'filip1994sm@gmail.com' dist/index.html
+          grep -q 'filip1994sm@gmail.com' dist/en/index.html
+          grep -q 'radno stanje' dist/index.html
+          grep -q 'working state' dist/en/index.html
+          grep -q 'hreflang="en"' dist/index.html
+          grep -q 'hreflang="sr-Latn"' dist/en/index.html
+          grep -q 'https://filipbekic01.github.io/rescuestack/' dist/index.html
+          grep -q 'Marko Bozovic' dist/index.html
+          grep -q 'MyDesigns.io' dist/en/index.html
+          grep -q 'filip.jpg' dist/index.html
+          if grep -qi 'testimonial' dist/index.html dist/en/index.html; then
+            echo "Unexpected testimonial copy in the build." >&2
+            exit 1
+          fi
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
