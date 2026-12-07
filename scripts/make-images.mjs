@@ -60,7 +60,9 @@ const og = Buffer.from(`
 
 await sharp(og)
   .composite([{ input: photo, left: 990 - photoSize / 2, top: 315 - photoSize / 2 }])
-  .png({ compressionLevel: 9 })
-  .toFile('public/og.png');
+  // JPEG keeps the file well under the ~300 kB limit WhatsApp applies to previews.
+  .flatten({ background: ink })
+  .jpeg({ quality: 86, mozjpeg: true })
+  .toFile('public/og.jpg');
 
 console.log('Images written to public/');
