@@ -220,12 +220,6 @@ a {
 .hero {
   padding-block: clamp(48px, 8vw, 104px) clamp(48px, 7vw, 88px);
 }
-.hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
-}
 .hero__eyebrow {
   display: inline-flex;
   align-items: center;
@@ -254,7 +248,7 @@ a {
   color: var(--accent);
 }
 .hero__lead {
-  max-width: 34em;
+  max-width: 46em;
   margin-top: 28px;
   font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
   line-height: 1.5;
@@ -287,79 +281,6 @@ a {
 }
 .hero__person strong {
   color: var(--ink);
-  font-weight: 600;
-}
-
-/* Report card */
-.report {
-  background: var(--ink);
-  color: #e9e5da;
-  border-radius: 18px;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  box-shadow: 0 30px 60px -30px rgba(21, 20, 15, 0.55);
-  overflow: hidden;
-  transform: rotate(1.2deg);
-}
-.report__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 20px;
-  border-bottom: 1px solid #34322a;
-  color: #9e998b;
-}
-.report__tag {
-  padding: 2px 8px;
-  border: 1px solid #4a473d;
-  border-radius: 999px;
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.report__body {
-  padding: 20px;
-}
-.report__heading {
-  margin-bottom: 10px;
-  color: #9e998b;
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.report__list + .report__heading {
-  margin-top: 22px;
-}
-.report__list li {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 8px;
-  padding: 7px 0;
-  border-top: 1px dashed #34322a;
-}
-.report__list li:first-child {
-  border-top: 0;
-}
-.report__list .mark {
-  font-weight: 700;
-}
-.report__list--bad .mark {
-  color: #ff7a59;
-}
-.report__list--good .mark {
-  color: #6fd9a0;
-}
-.report__list--bad li {
-  color: #c9c4b6;
-}
-.report__foot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 20px;
-  background: var(--accent-strong);
-  color: #fff;
   font-weight: 600;
 }
 
@@ -843,13 +764,6 @@ a {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1020px) {
-  .hero__grid {
-    grid-template-columns: 1fr;
-  }
-  .report {
-    max-width: 520px;
-    transform: none;
-  }
   .services {
     grid-template-columns: 1fr;
   }

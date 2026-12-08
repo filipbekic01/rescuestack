@@ -15,8 +15,9 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/filipbekic01/',
   github: 'https://github.com/filipbekic01',
   email: 'filip@rescuestackhq.com',
-  // Link to a booking page (Calendly, Cal.com). Leave empty to hide the button.
-  booking: '',
+  // Link to a booking page (Calendly, Cal.com). When set, the hero leads with
+  // "Book a free call" and the contact section gains a button. Leave empty to hide both.
+  booking: 'https://cal.com/rescuestack/intro',
 };
 
 export const nav = [

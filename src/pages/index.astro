@@ -7,6 +7,21 @@ import { site, nav, proof, services, process, work, timeline, stack, faq } from 
 
 const year = new Date().getFullYear();
 
+// Booking buttons are plain links to the Cal.com page. The data attributes let
+// Cal's embed script, loaded after the page, open the calendar as a pop-up instead.
+const calLink = site.booking ? new URL(site.booking).pathname.replace(/^\/|\/$/g, '') : '';
+const calNamespace = calLink.split('/').pop() ?? '';
+const book = site.booking
+  ? {
+      href: site.booking,
+      target: '_blank',
+      rel: 'noopener',
+      'data-cal-namespace': calNamespace,
+      'data-cal-link': calLink,
+      'data-cal-config': '{"layout":"month_view"}',
+    }
+  : null;
+
 // Structured data: tells search engines and AI crawlers who this is, what is
 // offered and where, in a form they can read without parsing the page.
 const personId = `${site.url}/#filip`;
@@ -88,7 +103,13 @@ const jsonLd = [
       </a>
       <nav class="nav" aria-label="Main">
         {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-        <a class="btn btn--small" href="#contact">Get in touch</a>
+        {
+          book ? (
+            <a class="btn btn--small" {...book}>Book a call</a>
+          ) : (
+            <a class="btn btn--small" href="#contact">Get in touch</a>
+          )
+        }
       </nav>
     </div>
   </header>
@@ -96,53 +117,38 @@ const jsonLd = [
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <div class="hero__grid">
-          <div>
-            <p class="hero__eyebrow mono">Taking on new projects</p>
-            <h1>I turn stalled software into <em>shipped product.</em></h1>
-            <p class="hero__lead">
-              I'm {site.owner}, an engineer with ten years of building software, from Microsoft to co-founding a startup
-              as CTO. I use AI to build new products, extend existing ones and rescue the projects that got stuck.
-              You see results within the first five days.
-            </p>
-            <div class="hero__actions">
-              <a class="btn btn--accent" href="#contact">
-                Tell me about your project <span class="arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="btn btn--ghost" href="#work">See my work</a>
-            </div>
-            <div class="hero__person">
-              <Image src={portrait} alt={site.owner} width={56} height={56} densities={[1, 2, 3]} loading="eager" />
-              <p>
-                <strong>{site.owner}</strong> · {site.location}<br />
-                {site.availability}
-              </p>
-            </div>
-          </div>
-
-          <figure class="report" aria-label="An example of how a rescue engagement runs">
-            <div class="report__bar">
-              <span>rescue-report.md</span>
-              <span class="report__tag">Example</span>
-            </div>
-            <div class="report__body">
-              <p class="report__heading">Where it started</p>
-              <ul class="report__list report__list--bad">
-                <li><span class="mark" aria-hidden="true">✕</span><span>Build broken on main</span></li>
-                <li><span class="mark" aria-hidden="true">✕</span><span>Last deploy 147 days ago</span></li>
-                <li><span class="mark" aria-hidden="true">✕</span><span>One person knew how it worked. They left.</span></li>
-              </ul>
-              <p class="report__heading">What happened next</p>
-              <ul class="report__list report__list--good">
-                <li><span class="mark">Day 1</span><span>Audit delivered, plan agreed</span></li>
-                <li><span class="mark">Day 3</span><span>Builds green, deploys automated</span></li>
-                <li><span class="mark">Day 5</span><span>First stalled feature live</span></li>
-              </ul>
-            </div>
-            <figcaption class="report__foot">
-              <span aria-hidden="true">●</span> Status: shipped in 5 days
-            </figcaption>
-          </figure>
+        <p class="hero__eyebrow mono">Taking on new projects</p>
+        <h1>I turn stalled software into <em>shipped product.</em></h1>
+        <p class="hero__lead">
+          I'm {site.owner}, an engineer with ten years of building software, from Microsoft to co-founding a startup
+          as CTO. I use AI to build new products, extend existing ones and rescue the projects that got stuck.
+          You see results within the first five days.
+        </p>
+        <div class="hero__actions">
+          {
+            book ? (
+              <>
+                <a class="btn btn--accent" {...book}>
+                  Book a free call <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="btn btn--ghost" href="#contact">Or send me a message</a>
+              </>
+            ) : (
+              <>
+                <a class="btn btn--accent" href="#contact">
+                  Tell me about your project <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="btn btn--ghost" href="#work">See my work</a>
+              </>
+            )
+          }
+        </div>
+        <div class="hero__person">
+          <Image src={portrait} alt={site.owner} width={56} height={56} densities={[1, 2, 3]} loading="eager" />
+          <p>
+            <strong>{site.owner}</strong> · {site.location}<br />
+            {site.availability}
+          </p>
         </div>
 
         <ul class="proof">
@@ -354,8 +360,8 @@ const jsonLd = [
             {site.email} <span class="arrow" aria-hidden="true">→</span>
           </a>
           {
-            site.booking && (
-              <a class="btn btn--ghost" href={site.booking} target="_blank" rel="noopener">
+            book && (
+              <a class="btn btn--ghost" {...book}>
                 Book a call
               </a>
             )
@@ -379,3 +385,71 @@ const jsonLd = [
     </div>
   </footer>
 </Base>
+
+<script>
+  // Cal.com pop-up. Nothing is fetched until the page has finished loading, and
+  // until the embed is ready the buttons simply open the booking page in a new tab.
+  const buttons = document.querySelectorAll<HTMLAnchorElement>('a[data-cal-link]');
+  const namespace = buttons[0]?.dataset.calNamespace;
+
+  if (namespace) {
+    const src = 'https://app.cal.com/embed/embed.js';
+    const w = window as any;
+    let ready = false;
+
+    const start = () => {
+      // Cal's standard loader: queues calls until embed.js arrives.
+      (function (C: any, A: string, L: string) {
+        const p = (a: any, ar: any) => a.q.push(ar);
+        const d = C.document;
+        C.Cal =
+          C.Cal ||
+          function () {
+            const cal = C.Cal;
+            const ar = arguments;
+            if (!cal.loaded) {
+              cal.ns = {};
+              cal.q = cal.q || [];
+              const script = d.head.appendChild(d.createElement('script'));
+              script.addEventListener('load', () => (ready = true));
+              script.src = A;
+              cal.loaded = true;
+            }
+            if (ar[0] === L) {
+              const api: any = function () {
+                p(api, arguments);
+              };
+              const ns = ar[1];
+              api.q = api.q || [];
+              if (typeof ns === 'string') {
+                cal.ns[ns] = cal.ns[ns] || api;
+                p(cal.ns[ns], ar);
+                p(cal, ['initNamespace', ns]);
+              } else p(cal, ar);
+              return;
+            }
+            p(cal, ar);
+          };
+      })(w, src, 'init');
+
+      w.Cal('init', namespace, { origin: 'https://app.cal.com' });
+      w.Cal.ns[namespace]('ui', {
+        hideEventTypeDetails: false,
+        layout: 'month_view',
+        theme: 'light',
+        cssVarsPerTheme: { light: { 'cal-brand': '#cf3a12' } },
+      });
+    };
+
+    // Once the embed is live it handles the click, so stop the new-tab fallback.
+    buttons.forEach((button) =>
+      button.addEventListener('click', (event) => {
+        if (ready) event.preventDefault();
+      }),
+    );
+
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 3000 }) : setTimeout(start, 1));
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
+  }
+</script>
